@@ -1,0 +1,27 @@
+# Render Static Site config
+# Docs: https://render.com/docs/static-sites
+#
+# This deploys the Provenance LLM detector as a static site.
+# No build step needed — all code is plain HTML/CSS/JS.
+
+services:
+  - type: web
+    name: provenance-llm-detector
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: ./public
+    pullRequestPreviewsEnabled: true
+    headers:
+      - path: /*
+        name: X-Frame-Options
+        value: SAMEORIGIN
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
